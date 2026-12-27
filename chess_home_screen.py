@@ -1,4 +1,5 @@
 #chess nea start screen
+import os
 import sqlite3
 import mysql.connector
 import pygame
@@ -29,7 +30,7 @@ font = pygame.font.SysFont("Arial",35)
 cnx = mysql.connector.connect(
     host = "localhost",
     user = "root",
-    password = "whyamiDoingThis@010101",
+    password = os.environ.get("CHESS_DB_PASSWORD", ""),
     )
 #cursor = connection.cursor()
 mycursor = cnx.cursor(buffered=True)
@@ -89,7 +90,7 @@ def try_login():
     user_username = [(user_input_username)]
     pwd = input("Enter your password: ")
     pwd = password_textbox.getText()
-    print("username entered is {}, password {}".format(user_input_username,pwd))
+    print("username entered is {}".format(user_input_username))
     sql_get_userid = "SELECT userid FROM chess_users WHERE username=(%s)"
         
     try:
